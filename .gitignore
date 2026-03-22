@@ -1,0 +1,8 @@
+.venv/
+data/
+logs/
+checkpoints/
+results/
+output.wav
+*.pyc
+__pycache__/

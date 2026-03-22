@@ -1,0 +1,25 @@
+model:
+  unet_dim: 64
+  unet_dim_mults: [1, 2, 4, 8]
+
+diffusion:
+  timesteps: 1000
+  schedule: "linear"
+
+data:
+  train_dir: "data/LJSpeech-1.1/wavs"
+  sample_rate: 22050
+  segment_length: 11025 # 0.5 seconds for faster training on Mac
+  n_mels: 80
+  hop_length: 256
+  win_length: 1024
+  n_fft: 1024
+
+training:
+  batch_size: 8 # Increase batch size slightly since segment is half
+  lr: 0.0002
+  epochs: 50
+  save_interval: 10
+  log_dir: "logs"
+  ckpt_dir: "checkpoints"
+  num_workers: 4 # Load data in parallel
